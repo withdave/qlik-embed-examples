@@ -9,6 +9,9 @@ on:
 
     workflow_dispatch:
   
+permissions:
+  contents: write
+
 jobs:
     unbuild:
         runs-on: ubuntu-24.04
