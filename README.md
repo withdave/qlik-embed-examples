@@ -168,6 +168,8 @@ MIT License. See [LICENSE](LICENSE).
 
 This repository includes automated visual regression tests using Playwright. These tests ensure that the Qlik Sense charts render correctly and match the expected visual output.
 
+The nightly and snapshot-update workflows use the `playwright-core` version in `package-lock.json` to select the matching Playwright browser image. When updating Playwright, use a stable release with a published `-noble` image.
+
 ### Running the Tests
 
 1. Install dependencies:

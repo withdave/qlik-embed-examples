@@ -9,12 +9,14 @@ permissions:
   contents: read
 
 jobs:
+  playwright-image:
+    uses: ./.github/workflows/playwright_image.yml
+
   test:
+    needs: playwright-image
     runs-on: ubuntu-latest
-    # Browsers ship pre-installed in this image, matching the pinned playwright
-    # version in package.json/package-lock.json — keep both in sync when bumping.
     container:
-      image: mcr.microsoft.com/playwright:v1.63.0-noble
+      image: ${{ needs.playwright-image.outputs.image }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
