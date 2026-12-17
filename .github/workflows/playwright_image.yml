@@ -1,0 +1,28 @@
+name: Playwright - resolve browser image
+
+on:
+  workflow_call:
+    outputs:
+      image:
+        value: ${{ jobs.resolve.outputs.image }}
+
+permissions:
+  contents: read
+
+jobs:
+  resolve:
+    runs-on: ubuntu-latest
+    outputs:
+      image: ${{ steps.image.outputs.image }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Resolve image from package-lock.json
+        id: image
+        run: |
+          if ! version=$(jq -er '.packages["node_modules/playwright-core"].version | select(type == "string") | select(test("^[0-9]+\\.[0-9]+\\.[0-9]+$"))' package-lock.json); then
+            echo "::error::Expected a stable playwright-core version in package-lock.json"
+            exit 1
+          fi
+          echo "image=mcr.microsoft.com/playwright:v${version}-noble" >> "$GITHUB_OUTPUT"
